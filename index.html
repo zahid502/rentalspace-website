@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RentalSpace – Find and rent parking near you</title>
   <meta name="description" content="RentalSpace connects drivers with nearby parking spaces. Search on the map, book by the hour, day or month, chat with owners and get live updates.">
+  <meta name="theme-color" content="#0b1b3f">
   <meta property="og:title" content="RentalSpace – Find and rent parking near you">
   <meta property="og:description" content="Book parking by the hour, day or month, or earn by renting out your own space.">
   <meta property="og:image" content="assets/logo.png">
@@ -13,7 +14,26 @@
 </head>
 <body>
 
-<header class="site-header">
+<!-- Icon set (Lucide-style line icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h11l3 5h2v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5M6 12h13"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-free" viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8Z"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+</svg>
+
+<header class="site-header overlay" id="hdr">
   <div class="container">
     <a class="brand" href="#top"><img src="assets/logo.png" alt=""><span>Rental<b>Space</b></span></a>
     <nav class="nav">
@@ -28,56 +48,82 @@
 
 <main id="top">
 
-  <!-- Hero -->
+  <!-- ============ Hero ============ -->
   <section class="hero">
     <div class="container">
       <div>
-        <h1>Find parking <em>near you</em>.<br>Rent out your empty space.</h1>
-        <p class="lead">RentalSpace connects drivers with people who have free parking spaces. Search on the map, book by the hour, day or month, and get directions to your spot.</p>
+        <span class="pill"><span class="dot"></span>Smart parking marketplace · Android app</span>
+        <h1>Park smarter.<br><span class="grad">Earn from your space.</span></h1>
+        <p class="lead">Find a parking space near you in seconds, book it by the hour, day or month, and drive straight there. Have an empty driveway or garage? Rent it out and get paid.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="downloads/RentalSpace.apk" download="RentalSpace.apk">Download for Android</a>
-          <a class="btn btn-ghost" href="#how">How it works</a>
+          <a class="btn btn-white" href="downloads/RentalSpace.apk" download="RentalSpace.apk"><svg class="i"><use href="#i-down"/></svg>Download for Android</a>
+          <a class="btn btn-glass" href="#how">See how it works</a>
         </div>
-        <p class="note">Free to use · Android app · Live chat and notifications</p>
+        <ul class="checks">
+          <li><svg class="i"><use href="#i-check"/></svg>Free to use</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Live chat &amp; alerts</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Directions to your spot</li>
+        </ul>
       </div>
-      <div class="hero-phones">
-        <img class="phone" src="assets/screens/06_explore_map.jpg" alt="Explore screen showing parking spaces on a map">
-        <img class="phone" src="assets/screens/09_spot_details.jpg" alt="Parking space details screen">
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="glow"></div>
+        <img class="phone p1" src="assets/screens/06_explore_map.jpg" alt="">
+        <img class="phone p2" src="assets/screens/09_spot_details.jpg" alt="">
+        <div class="float-card fc1"><span class="ic green"><svg class="i"><use href="#i-check"/></svg></span><div><b>Booking confirmed</b><small>City Centre · 12:00 – 4:00 PM</small></div></div>
+        <div class="float-card fc2"><span class="ic blue"><svg class="i"><use href="#i-chat"/></svg></span><div><b>New message</b><small>"The space is free, book it!"</small></div></div>
+        <div class="float-card fc3"><span class="ic amber"><svg class="i"><use href="#i-tag"/></svg></span><div><b>Rs 150 / hour</b><small>Hourly · Daily · Monthly</small></div></div>
+      </div>
+    </div>
+
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 60c240 30 480 30 720 0s480-30 720 0v30H0Z"/></svg>
+  </section>
+
+  <!-- ============ Highlights ============ -->
+  <section class="strip">
+    <div class="container">
+      <div class="row reveal">
+        <div class="item"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><b>Hourly to monthly</b><span>Book for as long as you need</span></div></div>
+        <div class="item"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><div><b>Real-time chat</b><span>Messages arrive instantly</span></div></div>
+        <div class="item"><span class="ic"><svg class="i"><use href="#i-nav"/></svg></span><div><b>Turn-by-turn</b><span>Directions to the space</span></div></div>
+        <div class="item"><span class="ic"><svg class="i"><use href="#i-home"/></svg></span><div><b>Host &amp; earn</b><span>List your space in minutes</span></div></div>
       </div>
     </div>
   </section>
 
-  <!-- Features -->
+  <!-- ============ Features ============ -->
   <section id="features">
     <div class="container">
-      <div class="section-title">
+      <div class="section-title reveal">
+        <span class="eyebrow">Features</span>
         <h2>Everything you need to park or host</h2>
         <p>One app for drivers looking for parking and for owners with space to rent.</p>
       </div>
       <div class="grid-3">
-        <div class="card"><div class="icon">🗺️</div><h3>Search on the map</h3><p>See parking spaces around you, filter by hourly, daily, monthly or EV charging, and compare prices.</p></div>
-        <div class="card"><div class="icon">📅</div><h3>Book in a few taps</h3><p>Pick your time and vehicle, see the price straight away and get a booking code to show on arrival.</p></div>
-        <div class="card"><div class="icon">🧭</div><h3>Directions to your spot</h3><p>Get the route to the parking space and the owner's access instructions when you arrive.</p></div>
-        <div class="card"><div class="icon">💬</div><h3>Live chat</h3><p>Message the owner or driver in real time. Messages arrive instantly, even when the app is closed.</p></div>
-        <div class="card"><div class="icon">🤝</div><h3>Make an offer</h3><p>Suggest your own price. Owners can accept, decline or send a counter offer.</p></div>
-        <div class="card"><div class="icon">🔔</div><h3>Instant notifications</h3><p>Get notified about new bookings, offers, messages and booking reminders.</p></div>
-        <div class="card"><div class="icon">🏠</div><h3>List your space</h3><p>Add photos, features, prices and access details. Choose when your space is available.</p></div>
-        <div class="card"><div class="icon">📈</div><h3>Owner dashboard</h3><p>Manage listings, bookings and arrivals, and see your earnings and occupancy in analytics.</p></div>
-        <div class="card"><div class="icon">⭐</div><h3>Reviews</h3><p>Rate your parking after each booking, so others know which spaces they can trust.</p></div>
+        <div class="card feature reveal"><div class="icon" style="--c1:#60a5fa;--c2:#2563eb"><svg class="i"><use href="#i-pin"/></svg></div><h3>Search on the map</h3><p>See parking spaces around you, filter by hourly, daily, monthly or EV charging, and compare prices.</p></div>
+        <div class="card feature reveal"><div class="icon" style="--c1:#a78bfa;--c2:#7c3aed"><svg class="i"><use href="#i-cal"/></svg></div><h3>Book in a few taps</h3><p>Pick your time and vehicle, see the price straight away and get a booking code to show on arrival.</p></div>
+        <div class="card feature reveal"><div class="icon" style="--c1:#34d399;--c2:#059669"><svg class="i"><use href="#i-nav"/></svg></div><h3>Directions to your spot</h3><p>Get the route to the parking space and the owner's access instructions when you arrive.</p></div>
+        <div class="card feature reveal"><div class="icon" style="--c1:#22d3ee;--c2:#0891b2"><svg class="i"><use href="#i-chat"/></svg></div><h3>Live chat</h3><p>Message the owner or driver in real time. Messages arrive instantly, even when the app is closed.</p></div>
+        <div class="card feature reveal"><div class="icon" style="--c1:#fbbf24;--c2:#f59e0b"><svg class="i"><use href="#i-tag"/></svg></div><h3>Make an offer</h3><p>Suggest your own price. Owners can accept, decline or send a counter offer.</p></div>
+        <div class="card feature reveal"><div class="icon" style="--c1:#fb7185;--c2:#e11d48"><svg class="i"><use href="#i-bell"/></svg></div><h3>Instant notifications</h3><p>Get notified about new bookings, offers, messages and booking reminders.</p></div>
+        <div class="card feature reveal"><div class="icon" style="--c1:#60a5fa;--c2:#2d68ff"><svg class="i"><use href="#i-home"/></svg></div><h3>List your space</h3><p>Add photos, features, prices and access details. Choose when your space is available.</p></div>
+        <div class="card feature reveal"><div class="icon" style="--c1:#818cf8;--c2:#4f46e5"><svg class="i"><use href="#i-chart"/></svg></div><h3>Owner dashboard</h3><p>Manage listings, bookings and arrivals, and see your earnings and occupancy in analytics.</p></div>
+        <div class="card feature reveal"><div class="icon" style="--c1:#facc15;--c2:#ca8a04"><svg class="i"><use href="#i-star"/></svg></div><h3>Reviews</h3><p>Rate your parking after each booking, so others know which spaces they can trust.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- How it works -->
+  <!-- ============ How it works ============ -->
   <section id="how" class="how">
     <div class="container">
-      <div class="section-title">
-        <h2>How it works</h2>
+      <div class="section-title reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Two ways to use RentalSpace</h2>
         <p>Switch between driver and owner mode at any time with the same account.</p>
       </div>
       <div class="cols">
-        <div class="card">
-          <h3>🚗 For drivers</h3>
+        <div class="card reveal">
+          <div class="how-head"><span class="icon"><svg class="i"><use href="#i-car"/></svg></span><h3>For drivers</h3></div>
           <ol class="steps">
             <li><b>Search</b> for parking near you or near where you are going.</li>
             <li><b>Choose</b> a space and check its photos, price, availability and reviews.</li>
@@ -85,8 +131,8 @@
             <li><b>Arrive</b> using the directions and show your booking code.</li>
           </ol>
         </div>
-        <div class="card">
-          <h3>🏠 For space owners</h3>
+        <div class="card dark reveal">
+          <div class="how-head"><span class="icon"><svg class="i"><use href="#i-home"/></svg></span><h3>For space owners</h3></div>
           <ol class="steps">
             <li><b>List</b> your space with photos, prices and access details.</li>
             <li><b>Set</b> when it is available and how many vehicles fit.</li>
@@ -98,12 +144,13 @@
     </div>
   </section>
 
-  <!-- Screenshots -->
-  <section id="screens">
+  <!-- ============ Screenshots ============ -->
+  <section id="screens" class="screens">
     <div class="container">
-      <div class="section-title">
-        <h2>See the app</h2>
-        <p>Scroll to see more screens.</p>
+      <div class="section-title reveal">
+        <span class="eyebrow">Screenshots</span>
+        <h2>See the app in action</h2>
+        <p>Scroll sideways to see more screens.</p>
       </div>
       <div class="shots">
         <figure><img class="phone" src="assets/screens/06_explore_map.jpg" alt="Explore on the map" loading="lazy"><figcaption>Explore on the map</figcaption></figure>
@@ -118,27 +165,33 @@
     </div>
   </section>
 
-  <!-- Download -->
-  <section id="download" class="download">
+  <!-- ============ Download ============ -->
+  <section id="download" class="cta">
     <div class="container">
-      <h2>Get RentalSpace</h2>
-      <p>Download the Android app and start finding or renting out parking today.</p>
-      <a class="btn btn-primary" href="downloads/RentalSpace.apk" download="RentalSpace.apk" type="application/vnd.android.package-archive">Download APK for Android</a>
-      <p style="margin-top:18px;font-size:.88rem">Android 7.0 or newer (64-bit phones).<br>After downloading, open the file and allow installing from this source if Android asks.</p>
+      <div class="cta-box reveal">
+        <div class="copy">
+          <h2>Get RentalSpace<br>on your phone</h2>
+          <p>Download the Android app and start finding or renting out parking today.</p>
+          <a class="btn btn-white" href="downloads/RentalSpace.apk" download="RentalSpace.apk" type="application/vnd.android.package-archive"><svg class="i"><use href="#i-down"/></svg>Download APK for Android</a>
+          <p class="fine">Android 7.0 or newer (64-bit phones).<br>After downloading, open the file and allow installing from this source if Android asks.</p>
+        </div>
+        <img class="phone" src="assets/screens/22_notifications.jpg" alt="" loading="lazy">
+      </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact">
+  <!-- ============ Team / contact ============ -->
+  <section id="contact" style="padding-top:20px">
     <div class="container">
-      <div class="section-title">
+      <div class="section-title reveal">
+        <span class="eyebrow">Team</span>
         <h2>Team and contact</h2>
         <p>RentalSpace is a final year project.</p>
       </div>
       <div class="team">
-        <div class="card"><h3>Parveen Bibi</h3><p>Developer</p></div>
-        <div class="card"><h3>Asma Aleem</h3><p>Developer</p></div>
-        <div class="card"><h3>Support</h3><p><a href="mailto:support@example.com">support@example.com</a></p></div>
+        <div class="card reveal"><div class="avatar">PB</div><h3>Parveen Bibi</h3><p>Developer</p></div>
+        <div class="card reveal"><div class="avatar alt">AA</div><h3>Asma Aleem</h3><p>Developer</p></div>
+        <div class="card reveal"><div class="avatar mail"><svg class="i"><use href="#i-mail"/></svg></div><h3>Support</h3><p><a href="mailto:zk82729@gmail.com">zk82729@gmail.com</a></p></div>
       </div>
     </div>
   </section>
@@ -147,14 +200,28 @@
 
 <footer class="site-footer">
   <div class="container">
-    <span>© 2026 RentalSpace</span>
+    <a class="brand" href="#top"><img src="assets/logo.png" alt=""><span>Rental<b>Space</b></span></a>
     <span>
       <a href="privacy.html">Privacy Policy</a>
       <a href="delete-account.html">Delete account</a>
       <a href="#contact">Contact</a>
     </span>
+    <span>© 2026 RentalSpace</span>
   </div>
 </footer>
 
+<script>
+  // Solid header after scrolling past the top of the hero.
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive: true});
+
+  // Fade sections in as they scroll into view.
+  const io = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+</script>
 </body>
 </html>

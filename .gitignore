@@ -1,0 +1,3 @@
+# Raw screen recordings (may contain private info) – only the edited web MP4 is published
+assets/demo-video/*.mov
+.DS_Store

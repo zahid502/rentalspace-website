@@ -10,7 +10,7 @@
   <meta property="og:description" content="Book parking by the hour, day or month, or earn by renting out your own space.">
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -40,6 +40,7 @@
     <nav class="nav">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
+      <a href="#demo">Demo</a>
       <a href="#screens">Screenshots</a>
       <a href="#contact">Contact</a>
       <a class="btn btn-primary btn-small" href="#download">Download</a>
@@ -58,7 +59,7 @@
         <p class="lead">Find a parking space near you in seconds, book it by the hour, day or month, and drive straight there. Have an empty driveway or garage? Rent it out and get paid.</p>
         <div class="actions">
           <a class="btn btn-white" href="downloads/RentalSpace.apk" download="RentalSpace.apk"><svg class="i"><use href="#i-down"/></svg>Download for Android</a>
-          <a class="btn btn-glass" href="#how">See how it works</a>
+          <a class="btn btn-glass" href="#demo"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M7 4.5v15l13-7.5z"/></svg>Watch demo</a>
         </div>
         <ul class="checks">
           <li><svg class="i"><use href="#i-check"/></svg>Free to use</li>
@@ -139,6 +140,46 @@
             <li><b>Set</b> when it is available and how many vehicles fit.</li>
             <li><b>Receive</b> bookings and offers, and chat with drivers.</li>
             <li><b>Track</b> arrivals and earnings in your dashboard.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Demo video ============ -->
+  <section id="demo" class="demo">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow">Demo video</span>
+        <h2>Watch RentalSpace in action</h2>
+        <p>A full walkthrough of the app, from finding a space to managing your listings. Jump to any part below.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-phone reveal" id="demoPhone">
+          <video id="demoVideo" preload="none" playsinline poster="assets/gallery/02_onboarding.jpg">
+            <source src="assets/demo-video/rentalspace-demo.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="assets/demo-video/rentalspace-demo.mp4">Download it</a>.
+          </video>
+          <button class="play" type="button" aria-label="Play demo video"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><em>Full demo · 16 min · with music</em></button>
+        </div>
+        <div class="chapters reveal">
+          <h3>Chapters</h3>
+          <p>Tap a chapter to jump straight to it.</p>
+          <ol>
+          <li><button type="button" data-t="0"><time>0:00</time><span><b>Welcome & onboarding</b><small>Splash, intro and sign in</small></span></button></li>
+          <li><button type="button" data-t="51"><time>0:51</time><span><b>Explore on the map</b><small>Spaces near you with prices</small></span></button></li>
+          <li><button type="button" data-t="75"><time>1:15</time><span><b>Search filters</b><small>Dates, vehicle, price and more</small></span></button></li>
+          <li><button type="button" data-t="115"><time>1:55</time><span><b>Explore as a list</b><small>Photos, ratings and EV spots</small></span></button></li>
+          <li><button type="button" data-t="235"><time>3:55</time><span><b>Make an offer</b><small>Suggest your own monthly price</small></span></button></li>
+          <li><button type="button" data-t="275"><time>4:35</time><span><b>Book a space</b><small>Pick time, vehicle and payment</small></span></button></li>
+          <li><button type="button" data-t="336"><time>5:36</time><span><b>Chat with the owner</b><small>Real-time messages</small></span></button></li>
+          <li><button type="button" data-t="405"><time>6:45</time><span><b>Bookings & check-in pass</b><small>PIN and QR on arrival</small></span></button></li>
+          <li><button type="button" data-t="445"><time>7:25</time><span><b>Rate your parking</b><small>Reviews after each stay</small></span></button></li>
+          <li><button type="button" data-t="559"><time>9:19</time><span><b>Owner: review offers</b><small>Accept, counter or decline</small></span></button></li>
+          <li><button type="button" data-t="589"><time>9:49</time><span><b>Owner: check in vehicles</b><small>Bookings & arrivals desk</small></span></button></li>
+          <li><button type="button" data-t="699"><time>11:39</time><span><b>Owner analytics</b><small>Earnings and occupancy</small></span></button></li>
+          <li><button type="button" data-t="759"><time>12:39</time><span><b>List a new space</b><small>Step-by-step listing</small></span></button></li>
+          <li><button type="button" data-t="869"><time>14:29</time><span><b>Dark mode</b><small>The whole app, at night</small></span></button></li>
           </ol>
         </div>
       </div>
@@ -226,6 +267,19 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold: 0.12});
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  // Demo video: play overlay + chapters
+  const dv = document.getElementById('demoVideo'), dp = document.getElementById('demoPhone');
+  const chBtns = [...document.querySelectorAll('.chapters button')];
+  const startVideo = t => {
+    if (t !== undefined) { dv.preload = 'auto'; if (dv.readyState > 0) dv.currentTime = t; else dv.addEventListener('loadedmetadata', () => dv.currentTime = t, {once: true}); }
+    dv.controls = true; dp.classList.add('playing'); dv.play();
+  };
+  dp.querySelector('.play').addEventListener('click', () => startVideo());
+  chBtns.forEach(b => b.addEventListener('click', () => { startVideo(+b.dataset.t); dp.scrollIntoView({behavior: 'smooth', block: 'center'}); }));
+  dv.addEventListener('timeupdate', () => {
+    let cur = 0; chBtns.forEach((b, i) => { if (dv.currentTime >= +b.dataset.t - 0.5) cur = i; });
+    chBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
+  });
 </script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   <meta property="og:description" content="Book parking by the hour, day or month, or earn by renting out your own space.">
   <meta property="og:image" content="assets/logo.png">
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -183,6 +183,42 @@
           </ol>
         </div>
       </div>
+
+      <div class="urdu-videos">
+        <div class="urdu-head reveal">
+          <span class="lang-pill">اردو · Urdu narration</span>
+          <h3>Explainer videos in Urdu</h3>
+          <p>Short narrated guides: everything the app does, and the technology behind it.</p>
+        </div>
+        <div class="urdu-grid">
+          <article class="urdu-card reveal">
+            <div class="urdu-player">
+              <video class="urdu-video" controls preload="none" playsinline poster="assets/demo-video/rentalspace-app-urdu.jpg">
+                <source src="assets/demo-video/rentalspace-app-urdu.mp4" type="video/mp4">
+                <a href="assets/demo-video/rentalspace-app-urdu.mp4">Download the video</a>.
+              </video>
+            </div>
+            <div class="urdu-info">
+              <h4>The app from A to Z</h4>
+              <p>Seeker and owner features: search, offers, booking, PIN/QR check-in, chat, reviews, arrivals desk, analytics and listing a space.</p>
+              <span class="urdu-meta">5 min · Urdu</span>
+            </div>
+          </article>
+          <article class="urdu-card reveal">
+            <div class="urdu-player">
+              <video class="urdu-video" controls preload="none" playsinline poster="assets/demo-video/rentalspace-tech-urdu.jpg">
+                <source src="assets/demo-video/rentalspace-tech-urdu.mp4" type="video/mp4">
+                <a href="assets/demo-video/rentalspace-tech-urdu.mp4">Download the video</a>.
+              </video>
+            </div>
+            <div class="urdu-info">
+              <h4>How it's built</h4>
+              <p>React Native, Node.js, PostgreSQL, Socket.IO for live chat, Firebase for push notifications and Docker deployment.</p>
+              <span class="urdu-meta">2.5 min · Urdu</span>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -314,6 +350,9 @@
   };
   dp.querySelector('.play').addEventListener('click', () => startVideo());
   chBtns.forEach(b => b.addEventListener('click', () => { startVideo(+b.dataset.t); dp.scrollIntoView({behavior: 'smooth', block: 'center'}); }));
+  // Only one video plays at a time
+  const allVideos = [dv, ...document.querySelectorAll('.urdu-video')];
+  allVideos.forEach(v => v.addEventListener('play', () => allVideos.forEach(o => { if (o !== v) o.pause(); })));
   dv.addEventListener('timeupdate', () => {
     let cur = 0; chBtns.forEach((b, i) => { if (dv.currentTime >= +b.dataset.t - 0.5) cur = i; });
     chBtns.forEach((b, i) => b.classList.toggle('on', i === cur));

@@ -470,6 +470,9 @@ body.dark-shots .shot img { border-color: #2a3550; background: #000; }
 .demo-wrap { display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: center; max-width: 1120px; margin: 0 auto; }
 .demo-phone { position: relative; width: 340px; margin: 0 auto; border-radius: 42px; border: 10px solid #0a0f1f; background: #000; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1), 0 0 90px rgba(45,104,255,.35); aspect-ratio: 840 / 1774; }
 .demo-phone video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+/* full screen: show the whole portrait video instead of cropping it to the screen */
+.demo-phone video:fullscreen { object-fit: contain; }
+.demo-phone video:-webkit-full-screen { object-fit: contain; }
 .play {
   position: absolute; inset: 0; display: grid; place-items: center; border: 0; cursor: pointer;
   background: linear-gradient(180deg, rgba(7,20,49,.15), rgba(7,20,49,.55));

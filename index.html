@@ -156,9 +156,9 @@
       </div>
       <div class="demo-wrap">
         <div class="demo-phone reveal" id="demoPhone">
-          <video id="demoVideo" preload="none" playsinline poster="assets/gallery/02_onboarding.jpg">
+          <video id="demoVideo" controlslist="nodownload noremoteplayback" disableremoteplayback preload="none" playsinline poster="assets/gallery/02_onboarding.jpg">
             <source src="assets/demo-video/rentalspace-demo.mp4" type="video/mp4">
-            Your browser can't play this video. <a href="assets/demo-video/rentalspace-demo.mp4">Download it</a>.
+            Your browser can't play this video.
           </video>
           <button class="play" type="button" aria-label="Play demo video"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><em>Full demo · 16 min · with music</em></button>
         </div>
@@ -193,9 +193,9 @@
         <div class="urdu-grid">
           <article class="urdu-card reveal">
             <div class="urdu-player">
-              <video class="urdu-video" controls preload="none" playsinline poster="assets/demo-video/rentalspace-app-urdu.jpg">
+              <video class="urdu-video" controls controlslist="nodownload noremoteplayback" disableremoteplayback preload="none" playsinline poster="assets/demo-video/rentalspace-app-urdu.jpg">
                 <source src="assets/demo-video/rentalspace-app-urdu.mp4" type="video/mp4">
-                <a href="assets/demo-video/rentalspace-app-urdu.mp4">Download the video</a>.
+                Your browser can't play this video.
               </video>
             </div>
             <div class="urdu-info">
@@ -206,9 +206,9 @@
           </article>
           <article class="urdu-card reveal">
             <div class="urdu-player">
-              <video class="urdu-video" controls preload="none" playsinline poster="assets/demo-video/rentalspace-tech-urdu.jpg">
+              <video class="urdu-video" controls controlslist="nodownload noremoteplayback" disableremoteplayback preload="none" playsinline poster="assets/demo-video/rentalspace-tech-urdu.jpg">
                 <source src="assets/demo-video/rentalspace-tech-urdu.mp4" type="video/mp4">
-                <a href="assets/demo-video/rentalspace-tech-urdu.mp4">Download the video</a>.
+                Your browser can't play this video.
               </video>
             </div>
             <div class="urdu-info">
@@ -353,6 +353,8 @@
   // Only one video plays at a time
   const allVideos = [dv, ...document.querySelectorAll('.urdu-video')];
   allVideos.forEach(v => v.addEventListener('play', () => allVideos.forEach(o => { if (o !== v) o.pause(); })));
+  // No "Save video as" from the right-click menu
+  allVideos.forEach(v => v.addEventListener('contextmenu', e => e.preventDefault()));
   dv.addEventListener('timeupdate', () => {
     let cur = 0; chBtns.forEach((b, i) => { if (dv.currentTime >= +b.dataset.t - 0.5) cur = i; });
     chBtns.forEach((b, i) => b.classList.toggle('on', i === cur));
